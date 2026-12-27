@@ -1,0 +1,884 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ZestyBites Project Report</title><style>
+@page { size: A4; margin: 12mm 15mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #202020; font-size: 11pt; line-height: 1.52; }
+.sheet { height: 272mm; break-after: page; page-break-after: always; display: flex; flex-direction: column; overflow: hidden; }
+.sheet:last-child { break-after: auto; page-break-after: auto; }
+.header { display: flex; justify-content: space-between; border-bottom: 1px solid #b7a58d; padding-bottom: 5mm; color: #715e49; font: 8pt Arial, sans-serif; letter-spacing: 1px; }
+.content { flex: 1; padding-top: 10mm; }
+h1 { font-size: 25pt; margin: 0 0 6mm; color: #33291f; }
+h2 { font-size: 18pt; margin: 0 0 8mm; color: #33291f; }
+h3 { font-size: 12pt; margin: 6mm 0 2mm; color: #493827; }
+p { margin: 0 0 5mm; text-align: justify; }
+ul { padding-left: 7mm; } li { margin-bottom: 3mm; }
+.footer { border-top: 1px solid #c9c0b5; padding-top: 4mm; font: 8pt Arial, sans-serif; display: flex; justify-content: space-between; color: #665d53; }
+.cover { text-align: center; padding-top: 25mm; }
+.cover p { text-align: center; margin-bottom: 7mm; }
+.cover h1 { font-size: 34pt; letter-spacing: 3px; margin: 20mm 0 5mm; }
+.cover h2 { font-size: 18pt; margin-bottom: 10mm; }
+.rule { border-top: 1px solid #8e765d; margin: 12mm 20mm; }
+.signatures { margin-top: 35mm; }
+table { width: 100%; border-collapse: collapse; margin: 10mm 0; }
+th,td { border: 1px solid #aaa; padding: 3mm; text-align: left; }
+.label { font: bold 9pt Arial, sans-serif; letter-spacing: 2px; color: #8b6943; }
+pre { margin: 0; font: 8pt/1.26 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.source .content { padding-top: 5mm; }
+.source h2 { font-size: 12pt; margin: 0 0 4mm; overflow-wrap: anywhere; }
+</style></head><body><section class="sheet cover"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><div class="cover"><p>COLLEGE PROJECT REPORT</p><h1>ZESTYBITES</h1><h2>Restaurant Website with React and Node.js</h2><p>A full-stack web application using Express MVC and JSON storage</p><div class="rule"></div><p>Submitted in partial fulfilment of the requirements for the course</p><p><b>Submitted by:</b> __________________________________</p><p><b>Roll number:</b> ___________________________________</p><p><b>Programme / semester:</b> __________________________</p><p><b>College / university:</b> _____________________________</p><p><b>Guide:</b> ________________________________________</p><p><b>Academic session:</b> ______________________________</p></div></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>1 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Certificate template</h2><p>This page is a template for the certificate required by the institution. The student and project guide should complete the names, dates and institutional information and obtain the appropriate signatures only after the project has been evaluated.</p><p>Certified that the project entitled “ZestyBites: Restaurant Website with React and Node.js” is submitted by ____________________ as part of the requirements of ____________________. The project work was carried out during the academic session ____________________.</p><p>The project guide and department must review this statement against their own requirements before signing. No signature or approval is implied by this template.</p><div class="signatures"><p>Project guide: ____________________</p><p>Head of department: ____________________</p><p>Date and place: ____________________</p></div></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>2 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Declaration template</h2><p>I declare that the submitted work describes the ZestyBites restaurant website and that the information in this report has been reviewed for accuracy. I will follow my institution’s requirements for acknowledging tools, assistance, third-party resources and any reused material.</p><p>The implementation uses open-source software packages and externally hosted images and fonts. The links in the references identify the relevant technologies and sources. Any material required by the college, including screenshots, diagrams or contribution details, should be verified before submission.</p><p>This is a fill-in template, not an already-signed declaration. Replace the placeholders and adapt the wording to the institution’s prescribed format.</p><div class="signatures"><p>Student name: ____________________</p><p>Signature: ____________________</p><p>Date: ____________________</p></div></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>3 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Acknowledgement template</h2><p>I would like to acknowledge the support and guidance received during the planning, implementation and testing of this project. The project provided an opportunity to apply concepts of component-based frontend development, server-side routing, validation and local data storage.</p><p>I also acknowledge the maintainers and communities of React, Node.js, Express and Vite, whose documentation and tools supported the implementation. The website refers to externally hosted imagery and fonts; their respective terms and availability should be reviewed before any public deployment.</p><p>This template should be personalized to reflect the student’s actual experience and the institution’s acknowledgement requirements.</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>4 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Abstract</h2><p>ZestyBites is a responsive restaurant website that combines a React user interface with a Node.js and Express backend. The site introduces a restaurant through its story, menu, featured dish, events, chefs, image gallery and contact details. Its forms allow a visitor to submit a table reservation request or a contact message.</p><p>The frontend retrieves menu data through an API and sends form values as JSON. Express routes direct each request to a controller, which validates the input before a model writes a record to local JSON storage. Each saved record includes a generated identifier and creation timestamp. The development environment uses Vite for the browser-facing application and a proxy for API requests.</p><p>The implementation demonstrates separation of concerns and practical full-stack integration without requiring a database server. It is intended for educational use: reservation requests are not automatic confirmations, email notifications are not implemented and the JSON storage model is not designed for multi-instance production use.</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>5 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Contents</h2><p>The report is organized into the following sections. The page numbers below refer to the PDF generated from this report.</p><table><thead><tr><th>Section</th><th>Page</th></tr></thead><tbody><tr><td>Title, certificate, declaration, acknowledgement and abstract</td><td>1</td></tr><tr><td>Contents</td><td>6</td></tr><tr><td>Chapters 1–10: introduction, requirements and technologies</td><td>7</td></tr><tr><td>Chapters 11–20: architecture and application modules</td><td>17</td></tr><tr><td>Chapters 21–32: validation, storage, testing and conclusion</td><td>27</td></tr><tr><td>Test case specifications TC-01 to TC-34</td><td>39</td></tr><tr><td>Appendix A: project source code</td><td>73</td></tr></tbody></table><p><b>Total pages:</b> 99</p><p>The test pages are specifications. Fill in actual observations only after carrying out each test.</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>6 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>1. Introduction</h2><p>A restaurant website communicates the identity of a restaurant before a visitor arrives. It helps customers discover food, understand the atmosphere and find a way to get in touch. A full-stack implementation can also receive structured requests instead of relying exclusively on a static page.</p><p>ZestyBites extends a static HTML, CSS and JavaScript portfolio into a React frontend and an Express API. The user interface retains a dark visual theme while the backend demonstrates routing, validation, local persistence and error handling.</p><h3>Key points</h3><ul><li>Project domain: restaurant presentation and enquiries</li><li>Primary users: website visitors and the project demonstrator</li><li>Delivery: a browser application and a local Node.js server</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>7 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>2. Problem statement</h2><p>A static restaurant page can display information but cannot by itself preserve a visitor’s reservation request or message. Data typed into a purely static form disappears unless the page sends it to a service that processes and stores it.</p><p>The project addresses this limitation with a small API and local JSON files. It also separates the browser-facing and server-facing code so that each part has a clear responsibility and can be maintained independently.</p><h3>Key points</h3><ul><li>Display current menu data from the backend</li><li>Receive structured reservations and enquiries</li><li>Provide clear feedback for success and invalid input</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>8 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>3. Project objectives</h2><p>The main objective is to demonstrate an end-to-end website in which a responsive frontend communicates with an API. It should remain simple enough to run locally without setting up a separate database server.</p><p>The application also demonstrates reusable components, mobile navigation, scroll animations and validation. Tests exercise representative API inputs and the persistence behavior without using real visitor records.</p><h3>Key points</h3><ul><li>React-based responsive interface</li><li>Express routes, controllers and model</li><li>JSON persistence and API validation</li><li>Repeatable local development and build commands</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>9 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>4. Scope and boundaries</h2><p>The implemented scope includes restaurant information, a menu API, a reservation request form, a contact form and local JSON persistence. The visitor can navigate between sections using the header and calls to action.</p><p>The application does not implement a real-time table inventory, automated confirmation, administrative dashboard, login, payments or notification emails. Reservation requests should not be represented as guaranteed bookings.</p><h3>Key points</h3><ul><li>Single-server educational demonstration</li><li>No database or third-party messaging service</li><li>External images and fonts require internet access</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>10 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>5. Existing system</h2><p>The earlier version was a static restaurant page implemented with HTML, CSS and JavaScript. It presented the restaurant and used scroll effects and a mobile navigation menu, but did not include a persistent server-side form workflow.</p><p>The revised application preserves the restaurant presentation while restructuring the interface into React components. It introduces a local API and storage rather than treating a form submission as a successful booking.</p><h3>Key points</h3><ul><li>Earlier structure: static page and browser script</li><li>Limitation: no persistent reservations or contact messages</li><li>Improvement: frontend/backend communication through JSON</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>11 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>6. Proposed system</h2><p>The proposed system is organized as a React client and an Express server. A root npm workspace coordinates the two separately packaged applications. The client uses relative API URLs, and the development proxy forwards them to the backend.</p><p>The server validates incoming JSON and appends valid records to a local file. Its responses use appropriate HTTP status codes and readable feedback so the interface can show errors rather than silently pretending to succeed.</p><h3>Key points</h3><ul><li>Frontend: components and styles</li><li>Backend: routes, controllers and model</li><li>Storage: menu module and local JSON files</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>12 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>7. Feasibility study</h2><p>Technical feasibility is supported by readily available Node.js tooling, a browser and standard npm packages. JSON files remove the requirement to install a database for a classroom demonstration.</p><p>Operational feasibility depends on starting both development processes and keeping the storage directory writable. This approach has limits: a single machine may lose data without backups, and simultaneous server instances do not share a locking mechanism.</p><h3>Key points</h3><ul><li>Software requirement: Node.js 22.12 or later and npm</li><li>Operational requirement: writable backend data directory</li><li>Constraint: local storage is not a production database</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>13 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>8. Functional requirements</h2><p>The application must present restaurant sections and provide navigation on wide and narrow screens. Menu content must be obtained from the server. Visitors must be able to submit a reservation request and a contact message.</p><p>The server must reject invalid input, save valid submissions and return a clear outcome. The browser should display loading, success and error states where appropriate.</p><h3>Key points</h3><ul><li>FR-01: render restaurant information</li><li>FR-02: retrieve menu items</li><li>FR-03: validate and save a reservation request</li><li>FR-04: validate and save a contact message</li><li>FR-05: display request outcome</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>14 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>9. Non-functional requirements</h2><p>The interface should adapt to common screen sizes, keep text readable and allow navigation using normal links and buttons. Form controls have associated labels, and the mobile menu exposes its expanded state.</p><p>The animation system should not block content when reduced motion is requested or when IntersectionObserver is unavailable. Errors are returned explicitly, while server failures are logged on the server.</p><h3>Key points</h3><ul><li>Responsive layout and keyboard-focus indication</li><li>Reduced-motion support</li><li>Input length limits and explicit error responses</li><li>Maintainable separation between frontend and backend</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>15 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>10. Technology stack</h2><p>React is used to compose the user interface from components. Vite serves the frontend during development and produces an optimized build. CSS supplies the visual theme, responsive rules and animations.</p><p>Node.js runs the server and tests. Express supplies HTTP routing and middleware. The storage model uses the Node.js filesystem API to write JSON files; no database package is required.</p><h3>Key points</h3><ul><li>Frontend: React, Vite, CSS</li><li>Backend: Node.js, Express</li><li>Storage: JSON and the filesystem</li><li>Testing: Node.js built-in test runner</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>16 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>11. System architecture</h2><p>A browser loads the React interface and makes requests to paths beginning with /api. During development, Vite forwards these paths to the Express server. In a production build, Express serves the built frontend and API on the same origin.</p><p>The API router maps each endpoint to a handler. Controllers validate the request and call the model for storage. The model appends records to files under backend/data and returns a result to the controller.</p><h3>Key points</h3><ul><li>Browser → Vite proxy → Express API (development)</li><li>Browser → Express static frontend and API (production)</li><li>Express route → controller → JSON storage model</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>17 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>12. Folder structure</h2><p>The frontend directory contains its own package manifest, Vite configuration, entry HTML, styles and React source. The backend directory contains its package manifest, server entry point, application, routes, controllers, model, menu data and tests.</p><p>The root package manifest defines npm workspaces and convenience scripts. A root lockfile records the resolved dependency tree. Generated dependencies, builds and personal submission data are ignored by Git.</p><h3>Key points</h3><ul><li>frontend/src/components: reusable interface components</li><li>backend/controllers, models and routes: MVC-style server layers</li><li>backend/tests: automated API tests</li><li>PROJECT_REPORT.html and PROJECT_REPORT.pdf: report deliverables</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>18 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>13. MVC design</h2><p>The Model-View-Controller pattern separates data management, presentation and request handling. In this application, React components serve as the view; Express controllers handle validation and responses; and the submission model manages local record storage.</p><p>Routes are responsible for matching HTTP paths to controller functions. Menu data is provided by a server-side module, while reservation and message records are saved by the model.</p><h3>Key points</h3><ul><li>Model: filesystem-backed submission operations</li><li>View: React interface and form feedback</li><li>Controller: validated request handling</li><li>Router: endpoint-to-controller mapping</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>19 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>14. Frontend component design</h2><p>The page is composed in App, with dedicated Header, Menu, Forms and Reveal components. The Header controls the small-screen menu. The Menu component fetches server data and handles loading and failure states.</p><p>Reservation and Contact forms share submission logic for JSON requests and user feedback. The Reveal component attaches a scroll observer to animate visible content while respecting the reduced-motion preference.</p><h3>Key points</h3><ul><li>Header: links and mobile navigation</li><li>Menu: API integration and dish cards</li><li>Forms: controlled request lifecycle</li><li>Reveal: reusable scroll-triggered effects</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>20 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>15. Responsive design</h2><p>The layout uses CSS grids and media queries to adjust the content to the available viewport. Larger screens place content in columns; smaller screens stack major sections and reveal a menu button.</p><p>Images use object-fit to maintain a coherent crop. Form fields use appropriate input types and labels. Focus indicators help keyboard users identify the current control.</p><h3>Key points</h3><ul><li>Navigation changes at the mobile breakpoint</li><li>Cards and forms adapt to smaller viewports</li><li>Text and controls remain part of the document flow</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>21 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>16. Animation design</h2><p>The interface uses a staged hero entrance and scroll-triggered reveals for sections, cards and images. The reveal component uses IntersectionObserver and toggles visibility as elements enter or leave the viewport, allowing the effects to play again on subsequent scrolling.</p><p>If reduced motion is requested, CSS prevents motion from hiding content. When IntersectionObserver is unavailable, the component leaves content visible rather than requiring an animation library.</p><h3>Key points</h3><ul><li>Directions: up, left, right and zoom</li><li>Staggered delays on repeated cards</li><li>Reduced-motion and unsupported-browser fallback</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>22 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>17. Menu module</h2><p>The menu endpoint returns a list of objects with identifiers, names, descriptions, prices, categories and image URLs. The Menu component requests this data after mounting and renders one card per item.</p><p>The interface shows a loading message while the request is in progress and an error message if the API is unavailable. A separate empty state handles a valid response with no menu items.</p><h3>Key points</h3><ul><li>Endpoint: GET /api/menu</li><li>Result: JSON array of menu objects</li><li>Display states: loading, success, empty and error</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>23 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>18. Reservation workflow</h2><p>The visitor provides a name, email, phone number, date, time and guest count. Browser controls provide basic constraints, but the backend repeats the important validation because client-side validation can be bypassed.</p><p>After a valid request is saved, the response states that the request has been received and still requires confirmation. No availability check or automatic booking confirmation is implemented.</p><h3>Key points</h3><ul><li>Date must be valid and not in the past</li><li>Guest count must be an integer from 1 to 20</li><li>Phone, name, email and time must meet server checks</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>24 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>19. Contact workflow</h2><p>A visitor enters a name, email address and message. The frontend submits these values as JSON to the message endpoint and shows the returned result. The form resets only after a successful response.</p><p>The backend checks required text lengths and email format before saving the message. Failure responses allow the visitor to correct the input or retry later.</p><h3>Key points</h3><ul><li>Endpoint: POST /api/messages</li><li>Maximum message length: 2,000 characters</li><li>No email is sent by this application</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>25 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>20. Backend routes and controllers</h2><p>The Express application installs JSON parsing middleware with a request-size limit, then mounts its API router. Unknown API paths return a JSON 404 response instead of falling through to the frontend.</p><p>Controller methods validate submitted values and call the storage model only after the checks pass. Malformed JSON and oversized requests receive explicit status codes; unexpected server errors are logged and returned as generic failures.</p><h3>Key points</h3><ul><li>GET /api/menu: menu list</li><li>POST /api/reservations: new reservation request</li><li>POST /api/messages: new contact message</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>26 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>21. Validation rules</h2><p>Text inputs must be strings, must not be empty after trimming and must remain within their length limits. Email is checked for a simple address-like format. Phone input is limited to accepted characters and length.</p><p>Reservations additionally validate a calendar date, a 24-hour time value and an integer guest count. These checks reduce invalid saved data but do not replace comprehensive production-grade verification.</p><h3>Key points</h3><ul><li>Name: maximum 100 characters</li><li>Email: maximum 254 characters and basic format</li><li>Phone: 7–30 permitted characters</li><li>Reservation guests: 1–20</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>27 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>22. JSON persistence</h2><p>The submission model creates the data directory as needed and reads the relevant collection file. If the file does not exist, it starts with an empty list. A new record receives a generated UUID and an ISO timestamp.</p><p>Writes for a collection are queued within one server process. The model writes a temporary file and renames it to the target file, reducing the chance of exposing a partially written collection. Corrupt or unreadable data is treated as an error.</p><h3>Key points</h3><ul><li>Files: backend/data/reservations.json and messages.json</li><li>Records persist across ordinary server restarts</li><li>Queue does not coordinate multiple server processes</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>28 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>23. Data model</h2><p>A reservation record contains id, name, email, phone, date, time, guests and createdAt. A message record contains id, name, email, message and createdAt. These records are stored as arrays of JSON objects.</p><p>The generated identifier distinguishes entries even if two visitors submit the same values. The timestamp records when the server saved the entry; it does not indicate confirmation or completion.</p><h3>Key points</h3><ul><li>Reservation: contact details plus requested date and party size</li><li>Message: contact details plus message text</li><li>Menu: fixed server-side data, not an admin-managed database</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>29 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>24. API request and response design</h2><p>Clients send JSON requests with the Content-Type application/json header. Valid submissions receive HTTP 201 and a message. Invalid input receives HTTP 400, an unknown API route receives HTTP 404 and oversized bodies receive HTTP 413.</p><p>The client uses the message from a successful response and displays an error on failure. The server does not expose a public endpoint for listing saved submissions in this implementation.</p><h3>Key points</h3><ul><li>Success: 201 Created</li><li>Validation and malformed JSON: 400 Bad Request</li><li>Unknown API route: 404 Not Found</li><li>Unexpected server failure: 500 Internal Server Error</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>30 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>25. Privacy and security considerations</h2><p>Reservation and message records contain personal information. The JSON files are excluded from Git, but exclusion from version control is not encryption or access control. The operator must protect local files and backups.</p><p>The project is a demonstration, not a hardened public service. Production deployment would require an appropriate database, access controls, secure transport, rate limiting, retention policies, monitoring and a review of legal and privacy requirements.</p><h3>Key points</h3><ul><li>Do not commit submitted personal data</li><li>Protect the machine and backups</li><li>Avoid using real customer data for demonstrations</li><li>No authentication or administration system is implemented</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>31 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>26. Error handling</h2><p>A request can fail because the server is unreachable, the JSON is invalid, an input is rejected or the storage operation fails. The frontend displays an error state rather than treating failure as a successful submission.</p><p>The backend catches storage errors through Express error middleware and logs unexpected failures. The model distinguishes a missing collection file from a file that cannot be read or contains invalid data.</p><h3>Key points</h3><ul><li>400: invalid input or malformed JSON</li><li>413: request exceeds configured body limit</li><li>500: unexpected server or storage failure</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>32 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>27. Development environment</h2><p>Install Node.js 22.12 or later. From the project root, run npm install once and then npm run dev. The root command starts both packages; Vite prints the frontend URL and the backend normally listens on port 3001.</p><p>For a production-style local run, use npm run build followed by npm start, then open the backend URL. Run npm test to execute the backend test suite. Internet access is needed for dependency installation and externally hosted images and fonts.</p><h3>Key points</h3><ul><li>Install: npm install</li><li>Development: npm run dev</li><li>Build: npm run build</li><li>Production-style local server: npm start</li><li>Tests: npm test</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>33 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>28. Testing strategy</h2><p>The automated Node.js test starts an Express server on an ephemeral port with a temporary storage directory. It verifies menu retrieval, successful writes, concurrent reservation submissions and several invalid inputs.</p><p>The following test-case pages are a test plan. They describe expected behavior and do not claim that every individual manual case was executed. Automated coverage is limited to the cases present in backend/tests/api.test.js.</p><h3>Key points</h3><ul><li>Unit boundary: validation and persistence through HTTP</li><li>Integration boundary: Express routes and JSON files</li><li>Manual review: responsive layout and browser interactions</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>34 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>29. Deployment considerations</h2><p>For local deployment, build the frontend and start the backend. Express serves files from frontend/dist and handles API paths. The working directory and file permissions should allow the server to write to backend/data.</p><p>A public deployment needs additional work beyond this project, including HTTPS, a suitable persistent database, access controls, backups and operational monitoring. Do not rely on a local JSON file as a shared data store across instances.</p><h3>Key points</h3><ul><li>Build before starting production-style server</li><li>Keep private submission files outside public access</li><li>Back up data and protect access to the host</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>35 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>30. Limitations and future work</h2><p>The current project does not manage reservations against actual table availability and does not send confirmation emails. It does not provide editing, deletion or a dashboard for submissions.</p><p>Possible future improvements include a database, authenticated administration, proper booking availability, notifications, automated browser tests and stronger server-side abuse prevention. These are proposals, not features currently implemented.</p><h3>Key points</h3><ul><li>Future: database-backed persistence</li><li>Future: admin workflow and booking confirmation</li><li>Future: automated accessibility and browser testing</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>36 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>31. Conclusion</h2><p>ZestyBites demonstrates the transformation of a static restaurant page into a full-stack application. The React frontend presents restaurant content and submits forms, while the Express backend validates and persists requests using a simple MVC-style structure.</p><p>The project illustrates reusable components, API integration, responsive styling, accessible motion preferences and local data handling. Its explicit limitations make it suitable as an educational foundation rather than a finished commercial booking platform.</p><h3>Key points</h3><ul><li>Key outcome: working frontend and backend integration</li><li>Key lesson: separate responsibilities and validate on the server</li><li>Next step: adapt the system to real operational requirements</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>37 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>32. References and resources</h2><p>The following official documentation provides background for the tools used in this project. Website images and fonts are loaded from external services; availability and usage terms should be checked independently for deployment.</p><p>Documentation links are provided as starting points. Versions and behaviour should be verified against the package lockfile and the documentation for the installed packages.</p><h3>Key points</h3><ul><li>React: https://react.dev/</li><li>Node.js: https://nodejs.org/docs/</li><li>Express: https://expressjs.com/</li><li>Vite: https://vite.dev/</li><li>MDN web platform documentation: https://developer.mozilla.org/</li><li>Unsplash: https://unsplash.com/  |  Google Fonts: https://fonts.google.com/</li></ul></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>38 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-01: Load the homepage</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify load the homepage in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Open the Vite Local URL with both services running.</p><h3>Expected result</h3><p>The header, hero and restaurant content appear without a frontend error.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>39 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-02: Desktop navigation</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify desktop navigation in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Use each header link on a wide viewport.</p><h3>Expected result</h3><p>Each link navigates to the matching section without leaving the website.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>40 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-03: Mobile menu opening</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify mobile menu opening in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>At a narrow viewport, activate the menu button.</p><h3>Expected result</h3><p>The navigation appears and the button reports its expanded state.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>41 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-04: Mobile menu closing</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify mobile menu closing in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Open the mobile navigation and select a section link.</p><h3>Expected result</h3><p>The target section is reached and the mobile navigation closes.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>42 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-05: Keyboard navigation</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify keyboard navigation in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Navigate through links, the mobile menu and form fields using the keyboard.</p><h3>Expected result</h3><p>Controls are reachable in order and the focused control is visibly indicated.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>43 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-06: Menu retrieval</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify menu retrieval in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Request GET /api/menu while the backend is running.</p><h3>Expected result</h3><p>The server returns HTTP 200 and a JSON array containing menu items.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>44 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-07: Menu API failure</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify menu api failure in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Temporarily stop the backend and reload the frontend page.</p><h3>Expected result</h3><p>The menu area reports that it is unavailable rather than showing a successful result.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>45 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-08: Valid reservation</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify valid reservation in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Enter valid name, email, phone, future date, time and a guest count of two; submit.</p><h3>Expected result</h3><p>HTTP 201 is returned, the request is saved and the UI explains that confirmation is pending.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>46 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-09: Missing reservation name</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify missing reservation name in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit a reservation with an empty or whitespace-only name.</p><h3>Expected result</h3><p>The request is rejected and no reservation record is added.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>47 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-10: Invalid reservation email</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify invalid reservation email in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit a reservation with an invalid email address.</p><h3>Expected result</h3><p>The request is rejected and the visitor can correct the email.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>48 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-11: Invalid reservation phone</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify invalid reservation phone in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit a reservation containing disallowed phone characters.</p><h3>Expected result</h3><p>The server responds with a validation error and does not save the request.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>49 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-12: Past reservation date</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify past reservation date in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit a reservation using a valid date in the past.</p><h3>Expected result</h3><p>The server rejects the request with HTTP 400.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>50 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-13: Impossible reservation date</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify impossible reservation date in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit the API request with an impossible calendar date such as 2099-02-30.</p><h3>Expected result</h3><p>The server rejects the request with HTTP 400.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>51 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-14: Malformed reservation time</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify malformed reservation time in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send the reservation API a time value outside 24-hour HH:MM format.</p><h3>Expected result</h3><p>The server rejects the request with HTTP 400.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>52 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-15: Minimum guest boundary</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify minimum guest boundary in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send a valid reservation request with one guest.</p><h3>Expected result</h3><p>The valid lower boundary is accepted and a record is saved.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>53 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-16: Maximum guest boundary</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify maximum guest boundary in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send a valid reservation request with twenty guests.</p><h3>Expected result</h3><p>The valid upper boundary is accepted and a record is saved.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>54 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-17: Guest count below minimum</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify guest count below minimum in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send a reservation request with zero guests.</p><h3>Expected result</h3><p>The server rejects the request with HTTP 400.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>55 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-18: Guest count above maximum</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify guest count above maximum in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send a reservation request with twenty-one guests.</p><h3>Expected result</h3><p>The server rejects the request with HTTP 400.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>56 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-19: Non-integer guest count</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify non-integer guest count in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send a reservation request with a fractional guest count.</p><h3>Expected result</h3><p>The server rejects the request because the count must be an integer.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>57 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-20: Successful contact message</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify successful contact message in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Complete the contact form with valid name, email and message; submit.</p><h3>Expected result</h3><p>HTTP 201 is returned, the message is saved and the form reports success.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>58 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-21: Missing message text</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify missing message text in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit a message containing only spaces.</p><h3>Expected result</h3><p>The server rejects the input and does not add a message record.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>59 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-22: Contact email validation</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify contact email validation in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send the messages endpoint a name, message and invalid email address.</p><h3>Expected result</h3><p>The server rejects the input with HTTP 400.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>60 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-23: Message length limit</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify message length limit in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send the messages endpoint a message longer than 2,000 characters.</p><h3>Expected result</h3><p>The server rejects the input with HTTP 400.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>61 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-24: Form reset on success</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify form reset on success in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit valid contact information and wait for the successful response.</p><h3>Expected result</h3><p>A success message appears and the form fields are reset.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>62 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-25: Keep input on failure</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify keep input on failure in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit a form while the backend is unavailable.</p><h3>Expected result</h3><p>An error appears and the entered values remain available for correction or retry.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>63 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-26: Malformed JSON</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify malformed json in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>POST an incomplete JSON document to an API endpoint.</p><h3>Expected result</h3><p>The server responds with HTTP 400 and a JSON error message.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>64 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-27: Oversized request body</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify oversized request body in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>POST a JSON body exceeding the configured 16 KB limit.</p><h3>Expected result</h3><p>The server responds with HTTP 413.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>65 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-28: Unknown API endpoint</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify unknown api endpoint in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Request a nonexistent path below /api.</p><h3>Expected result</h3><p>The server responds with HTTP 404 and a JSON error.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>66 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-29: Concurrent writes</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify concurrent writes in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Send several valid reservations concurrently to one server process.</p><h3>Expected result</h3><p>All successful requests are present in the collection with distinct identifiers.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>67 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-30: Persistence after restart</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify persistence after restart in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Submit a valid request, restart the backend and inspect the saved JSON file.</p><h3>Expected result</h3><p>The previously saved record remains in the collection.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>68 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-31: Reduced motion</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify reduced motion in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Enable the operating system or browser reduced-motion preference and reload the page.</p><h3>Expected result</h3><p>Content remains visible without the scroll-reveal movement.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>69 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-32: Scroll reveal</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify scroll reveal in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Scroll down to the menu and away, then return to it with animations enabled.</p><h3>Expected result</h3><p>Observed elements become visible as they enter and can animate again after leaving.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>70 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-33: Responsive layout</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify responsive layout in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Inspect the homepage and forms at desktop, tablet and phone widths.</p><h3>Expected result</h3><p>Content is usable, sections adapt and the page does not require horizontal scrolling.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>71 / 99</span></div></section><section class="sheet test"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>TC-34: Production frontend</h2><p class="label">TEST CASE SPECIFICATION</p><h3>Objective</h3><p>Verify production frontend in the ZestyBites application.</p><h3>Prerequisites</h3><p>Install project dependencies. Start the frontend and backend as appropriate. Use test data only and avoid real personal information.</p><h3>Procedure</h3><p>Run the frontend build, start the backend and open the backend root URL.</p><h3>Expected result</h3><p>Express serves the built frontend and the menu API remains reachable.</p><h3>Evidence and status</h3><p>Record the observed result, date, environment and screenshot or response where required by the institution. This page is a test specification; it is not a claim that this individual manual case was executed.</p><p><b>Observed result:</b> __________________________ &nbsp; <b>Status:</b> __________</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>72 / 99</span></div></section><section class="sheet chapter"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Appendix A: Source code overview</h2><p>The following pages reproduce the project source files as an implementation appendix. Long source lines are wrapped for printing; consult the actual project files for executable code and the authoritative current version.</p><p>The appendix is included to support technical review of the project structure, frontend components, backend MVC layers and automated API tests. Generated dependencies, build output, lockfile contents and personal submission data are intentionally excluded.</p><p>Source listings describe the implementation and are not evidence that every manual test case was executed. Verify the actual project and run the test commands before submission.</p></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>73 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: package.json (1/1)</h2><pre>  1  {
+  2    "name": "zestybites-restaurant",
+  3    "version": "1.0.0",
+  4    "private": true,
+  5    "workspaces": [
+  6      "frontend",
+  7      "backend"
+  8    ],
+  9    "scripts": {
+ 10      "dev": "concurrently -k -n api,web \"npm:dev:server\" \"npm:dev:client\"",
+ 11      "dev:server": "npm run dev --workspace backend",
+ 12      "dev:client": "npm run dev --workspace frontend",
+ 13      "build": "npm run build --workspace frontend",
+ 14      "start": "npm run start --workspace backend",
+ 15      "test": "npm run test --workspace backend"
+ 16    },
+ 17    "devDependencies": {
+ 18      "concurrently": "^10.1.0"
+ 19    },
+ 20    "engines": {
+ 21      "node": "&gt;=22.12.0"
+ 22    }
+ 23  }
+ 24  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>74 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/package.json (1/1)</h2><pre>  1  {
+  2    "name": "zestybites-frontend",
+  3    "version": "1.0.0",
+  4    "private": true,
+  5    "type": "module",
+  6    "scripts": {
+  7      "dev": "vite",
+  8      "build": "vite build",
+  9      "preview": "vite preview"
+ 10    },
+ 11    "dependencies": {
+ 12      "react": "^19.3.1",
+ 13      "react-dom": "^19.3.1"
+ 14    },
+ 15    "devDependencies": {
+ 16      "vite": "^8.4.6"
+ 17    }
+ 18  }
+ 19  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>75 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/index.html (1/1)</h2><pre>  1  &lt;!doctype html&gt;
+  2  &lt;html lang="en"&gt;
+  3    &lt;head&gt;
+  4      &lt;meta charset="UTF-8" /&gt;
+  5      &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  6      &lt;meta name="theme-color" content="#10100e" /&gt;
+  7      &lt;meta name="description" content="Discover the menu and reserve a table at ZestyBites.
+       " /&gt;
+  8      &lt;title&gt;ZestyBites | Modern Dining&lt;/title&gt;
+  9    &lt;/head&gt;
+ 10    &lt;body&gt;
+ 11      &lt;div id="root"&gt;&lt;/div&gt;
+ 12      &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;
+ 13    &lt;/body&gt;
+ 14  &lt;/html&gt;
+ 15  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>76 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/vite.config.js (1/1)</h2><pre>  1  import { defineConfig } from 'vite';
+  2  
+  3  export default defineConfig({
+  4    server: {
+  5      proxy: {
+  6        '/api': 'http://localhost:3001',
+  7      },
+  8    },
+  9  });
+ 10  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>77 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/src/main.jsx (1/1)</h2><pre>  1  import React from 'react';
+  2  import { createRoot } from 'react-dom/client';
+  3  import App from './App.jsx';
+  4  import '../style.css';
+  5  
+  6  createRoot(document.getElementById('root')).render(
+  7    &lt;React.StrictMode&gt;
+  8      &lt;App /&gt;
+  9    &lt;/React.StrictMode&gt;,
+ 10  );
+ 11  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>78 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/src/App.jsx (1/2)</h2><pre>  1  import Header from './components/Header.jsx';
+  2  import Menu from './components/Menu.jsx';
+  3  import { Contact, Reservation } from './components/Forms.jsx';
+  4  import Reveal from './components/Reveal.jsx';
+  5  
+  6  const gallery = [
+  7    ['https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&amp;w=800&amp;auto=format&amp;fi
+       t=crop', 'Restaurant dining table'],
+  8    ['https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&amp;w=800&amp;auto=format&amp;fi
+       t=crop', 'Restaurant interior'],
+  9    ['https://images.unsplash.com/photo-1544025162-d76694265947?q=80&amp;w=800&amp;auto=format&amp;fit=c
+       rop', 'A beautifully plated meal'],
+ 10    ['https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&amp;w=800&amp;auto=format&amp;fi
+       t=crop', 'Cocktails'],
+ 11  ];
+ 12  
+ 13  export default function App() {
+ 14    return (
+ 15      &lt;&gt;
+ 16        &lt;Header /&gt;
+ 17        &lt;main&gt;
+ 18          &lt;section className="hero" id="home"&gt;
+ 19            &lt;div className="hero-content"&gt;&lt;p className="eyebrow"&gt;&lt;span className="line"&gt;&lt;/sp
+       an&gt; A TASTE WORTH SHARING&lt;/p&gt;&lt;h1&gt;Good food.&lt;br /&gt;&lt;em&gt;Great stories.&lt;/em&gt;&lt;/h1&gt;&lt;p&gt;Gather a
+       round the table for honest flavours, thoughtful details, and moments that linger long af
+       ter the last bite.&lt;/p&gt;&lt;div className="hero-actions"&gt;&lt;a className="button button-primary"
+        href="#reservation"&gt;Reserve your table &lt;span&gt;↗&lt;/span&gt;&lt;/a&gt;&lt;a className="text-link" href=
+       "#menu"&gt;Explore the menu &lt;span&gt;→&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+ 20            &lt;div className="hero-bottom"&gt;&lt;span&gt;EST. 2015 &amp;nbsp; / &amp;nbsp; MADE WITH HEART&lt;/sp
+       an&gt;&lt;a href="#about"&gt;SCROLL TO EXPLORE ↓&lt;/a&gt;&lt;/div&gt;
+ 21          &lt;/section&gt;
+ 22          &lt;div className="experience-strip"&gt;&lt;span&gt;SEASONAL INGREDIENTS&lt;/span&gt;&lt;b&gt;✳&lt;/b&gt;&lt;span&gt;T
+       HOUGHTFULLY CRAFTED&lt;/span&gt;&lt;b&gt;✳&lt;/b&gt;&lt;span&gt;ALWAYS WELCOME&lt;/span&gt;&lt;b&gt;✳&lt;/b&gt;&lt;span&gt;GOOD FOOD, GO
+       OD COMPANY&lt;/span&gt;&lt;/div&gt;
+ 23          &lt;section className="section about-section" id="about"&gt;
+ 24            &lt;Reveal className="about-visual" direction="left"&gt;&lt;img src="https://images.unspl
+       ash.com/photo-1600565193348-f74bd3c7ccdf?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Chef prep
+       aring food in the kitchen" loading="lazy" /&gt;&lt;div className="image-note"&gt;&lt;strong&gt;10+&lt;/str
+       ong&gt;&lt;span&gt;YEARS OF&lt;br /&gt;GOOD TASTE&lt;/span&gt;&lt;/div&gt;&lt;/Reveal&gt;
+ 25            &lt;Reveal className="about-copy" direction="right"&gt;&lt;p className="eyebrow"&gt;OUR STOR
+       Y&lt;/p&gt;&lt;h2&gt;A place for&lt;br /&gt;&lt;em&gt;the good things.&lt;/em&gt;&lt;/h2&gt;&lt;p&gt;What started as a little expe
+       riment in 2015 grew into a place where people come together over food they love.&lt;/p&gt;&lt;p&gt;A
+       t ZestyBites, we believe the best memories are made around a table. Fresh ingredients, w
+       arm hospitality, and a little creative flair make every visit something special.&lt;/p&gt;&lt;a h
+       ref="#reservation" className="underlined-link"&gt;GET TO KNOW US &lt;span&gt;↗&lt;/span&gt;&lt;/a&gt;&lt;/Reveal
+       &gt;
+ 26          &lt;/section&gt;
+ 27          &lt;Menu /&gt;
+ 28          &lt;section className="specials-section" id="specials"&gt;&lt;Reveal direction="left"&gt;&lt;p cl
+       assName="eyebrow"&gt;SOMETHING SPECIAL&lt;/p&gt;&lt;h2&gt;The signature&lt;br /&gt;&lt;em&gt;Wagyu burger.&lt;/em&gt;&lt;/h2
+       &gt;&lt;p&gt;Premium aged Wagyu beef, melted cheddar, caramelized onions and our secret house sau
+       ce, all tucked into a toasted brioche bun.&lt;/p&gt;&lt;a href="#reservation" className="button b
+       utton-outline"&gt;Make an evening of it &lt;span&gt;↗&lt;/span&gt;&lt;/a&gt;&lt;/Reveal&gt;&lt;span className="special
+       -label"&gt;THE CHEF'S&lt;br /&gt;SPECIAL ★&lt;/span&gt;&lt;/section&gt;
+ 29          &lt;section className="section events-section" id="events"&gt;&lt;Reveal className="section
+       -heading"&gt;&lt;p className="eyebrow"&gt;MAKE IT A MOMENT&lt;/p&gt;&lt;h2&gt;More reasons to &lt;em&gt;gather.&lt;/em
+       &gt;&lt;/h2&gt;&lt;p&gt;There's always something worth celebrating.&lt;/p&gt;&lt;/Reveal&gt;&lt;div className="events-
+       grid"&gt;&lt;Reveal as="article" direction="left"&gt;&lt;span&gt;01 / CELEBRATE&lt;/span&gt;&lt;h3&gt;Private parti
+       es&lt;/h3&gt;&lt;p&gt;From birthdays to corporate dinners, let us make your next gathering one to re
+       member.&lt;/p&gt;&lt;a href="#contact"&gt;PLAN YOUR EVENT ↗&lt;/a&gt;&lt;/Reveal&gt;&lt;Reveal as="article" directi</pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>79 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/src/App.jsx (2/2)</h2><pre>       on="right" delay={120}&gt;&lt;span&gt;02 / UNWIND&lt;/span&gt;&lt;h3&gt;Live music nights&lt;/h3&gt;&lt;p&gt;Settle in ev
+       ery Friday night for soulful acoustic performances and good company.&lt;/p&gt;&lt;a href="#contac
+       t"&gt;GET IN TOUCH ↗&lt;/a&gt;&lt;/Reveal&gt;&lt;/div&gt;&lt;/section&gt;
+ 30          &lt;section className="section chefs-section" id="chefs"&gt;&lt;Reveal className="section-h
+       eading"&gt;&lt;p className="eyebrow"&gt;THE PEOPLE BEHIND THE PLATE&lt;/p&gt;&lt;h2&gt;Meet our &lt;em&gt;masters.&lt;
+       /em&gt;&lt;/h2&gt;&lt;/Reveal&gt;&lt;div className="chefs-grid"&gt;&lt;Reveal as="article" direction="left"&gt;&lt;img
+        src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&amp;w=500&amp;auto=forma
+       t&amp;fit=crop" alt="Chef Marco Silva" loading="lazy" /&gt;&lt;div&gt;&lt;h3&gt;Marco Silva&lt;/h3&gt;&lt;p&gt;HEAD CHE
+       F&lt;/p&gt;&lt;/div&gt;&lt;/Reveal&gt;&lt;Reveal as="article" direction="right" delay={120}&gt;&lt;img src="https:/
+       /images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&amp;w=500&amp;auto=format&amp;fit=crop" alt=
+       "Chef Elena Rostova" loading="lazy" /&gt;&lt;div&gt;&lt;h3&gt;Elena Rostova&lt;/h3&gt;&lt;p&gt;PASTRY EXPERT&lt;/p&gt;&lt;/d
+       iv&gt;&lt;/Reveal&gt;&lt;/div&gt;&lt;/section&gt;
+ 31          &lt;Reservation /&gt;
+ 32          &lt;section className="gallery-section" id="gallery"&gt;&lt;Reveal className="section-headi
+       ng"&gt;&lt;p className="eyebrow"&gt;A LITTLE LOOK INSIDE&lt;/p&gt;&lt;h2&gt;Life at &lt;em&gt;ZestyBites.&lt;/em&gt;&lt;/h2&gt;
+       &lt;/Reveal&gt;&lt;div className="gallery-grid"&gt;{gallery.map(([src, alt], index) =&gt; &lt;Reveal key={
+       src} direction="zoom" delay={index * 100}&gt;&lt;img src={src} alt={alt} loading="lazy" /&gt;&lt;/Re
+       veal&gt;)}&lt;/div&gt;&lt;/section&gt;
+ 33          &lt;Contact /&gt;
+ 34        &lt;/main&gt;
+ 35        &lt;footer&gt;&lt;a className="logo" href="#home"&gt;Zesty&lt;span&gt;Bites&lt;/span&gt;&lt;/a&gt;&lt;p&gt;Good food. Gr
+       eat stories. Always.&lt;/p&gt;&lt;small&gt;© {new Date().getFullYear()} ZestyBites. A culinary portf
+       olio project.&lt;/small&gt;&lt;/footer&gt;
+ 36      &lt;/&gt;
+ 37    );
+ 38  }
+ 39  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>80 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/src/components/Header.jsx (1/1)</h2><pre>  1  import { useState } from 'react';
+  2  
+  3  const links = [
+  4    ['About', '#about'], ['Menu', '#menu'], ['Specials', '#specials'],
+  5    ['Events', '#events'], ['Chefs', '#chefs'], ['Gallery', '#gallery'], ['Contact', '#conta
+       ct'],
+  6  ];
+  7  
+  8  export default function Header() {
+  9    const [open, setOpen] = useState(false);
+ 10  
+ 11    return (
+ 12      &lt;header className="site-header"&gt;
+ 13        &lt;a className="logo" href="#home" onClick={() =&gt; setOpen(false)}&gt;Zesty&lt;span&gt;Bites&lt;/sp
+       an&gt;&lt;small&gt;FINE DINING&lt;/small&gt;&lt;/a&gt;
+ 14        &lt;button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Ope
+       n menu'} aria-expanded={open} aria-controls="navigation" onClick={() =&gt; setOpen(!open)}&gt;
+ 15          &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+ 16        &lt;/button&gt;
+ 17        &lt;nav id="navigation" className={open ? 'navigation open' : 'navigation'} aria-label=
+       "Main navigation"&gt;
+ 18          {links.map(([label, href]) =&gt; &lt;a href={href} key={href} onClick={() =&gt; setOpen(fal
+       se)}&gt;{label}&lt;/a&gt;)}
+ 19          &lt;a className="nav-cta" href="#reservation" onClick={() =&gt; setOpen(false)}&gt;Book a t
+       able &lt;span&gt;↗&lt;/span&gt;&lt;/a&gt;
+ 20        &lt;/nav&gt;
+ 21      &lt;/header&gt;
+ 22    );
+ 23  }
+ 24  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>81 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/src/components/Menu.jsx (1/1)</h2><pre>  1  import { useEffect, useState } from 'react';
+  2  import Reveal from './Reveal.jsx';
+  3  
+  4  export default function Menu() {
+  5    const [items, setItems] = useState([]);
+  6    const [error, setError] = useState('');
+  7    const [loading, setLoading] = useState(true);
+  8  
+  9    useEffect(() =&gt; {
+ 10      const controller = new AbortController();
+ 11      async function loadMenu() {
+ 12        try {
+ 13          const response = await fetch('/api/menu', { signal: controller.signal });
+ 14          if (!response.ok) throw new Error('Could not load the menu.');
+ 15          const data = await response.json();
+ 16          if (!Array.isArray(data)) throw new Error('Invalid menu response.');
+ 17          setItems(data);
+ 18        } catch (err) {
+ 19          if (err.name !== 'AbortError') setError('Menu unavailable right now. Please try ag
+       ain later.');
+ 20        } finally {
+ 21          if (!controller.signal.aborted) setLoading(false);
+ 22        }
+ 23      }
+ 24      loadMenu();
+ 25      return () =&gt; controller.abort();
+ 26    }, []);
+ 27  
+ 28    return (
+ 29      &lt;section className="section menu-section" id="menu"&gt;
+ 30        &lt;Reveal className="section-heading heading-split"&gt;
+ 31          &lt;div&gt;&lt;p className="eyebrow"&gt;A LITTLE SOMETHING FOR EVERYONE&lt;/p&gt;&lt;h2&gt;Made to be &lt;em&gt;
+       remembered.&lt;/em&gt;&lt;/h2&gt;&lt;/div&gt;
+ 32          &lt;p&gt;Thoughtful ingredients, familiar flavours, and a little unexpected magic on eve
+       ry plate.&lt;/p&gt;
+ 33        &lt;/Reveal&gt;
+ 34        {loading &amp;&amp; &lt;p className="feedback" role="status"&gt;Loading our favourites...&lt;/p&gt;}
+ 35        {error &amp;&amp; &lt;p className="feedback error" role="alert"&gt;{error}&lt;/p&gt;}
+ 36        {!loading &amp;&amp; !error &amp;&amp; items.length === 0 &amp;&amp; &lt;p className="feedback"&gt;Our menu is bei
+       ng refreshed. Please check back soon.&lt;/p&gt;}
+ 37        &lt;div className="menu-grid"&gt;
+ 38          {items.map((item, index) =&gt; (
+ 39            &lt;Reveal as="article" className="dish-card" key={item.id} delay={index * 120}&gt;
+ 40              &lt;div className="dish-image"&gt;&lt;img src={item.image} alt={item.name} loading="laz
+       y" /&gt;&lt;span&gt;{item.category}&lt;/span&gt;&lt;/div&gt;
+ 41              &lt;div className="dish-content"&gt;&lt;div className="dish-title"&gt;&lt;h3&gt;{item.name}&lt;/h3&gt;
+       &lt;strong&gt;${item.price.toFixed(2)}&lt;/strong&gt;&lt;/div&gt;&lt;p&gt;{item.description}&lt;/p&gt;&lt;/div&gt;
+ 42            &lt;/Reveal&gt;
+ 43          ))}
+ 44        &lt;/div&gt;
+ 45      &lt;/section&gt;
+ 46    );
+ 47  }
+ 48  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>82 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/src/components/Forms.jsx (1/2)</h2><pre>  1  import { useState } from 'react';
+  2  import Reveal from './Reveal.jsx';
+  3  
+  4  function useSubmission(endpoint) {
+  5    const [status, setStatus] = useState({ loading: false, message: '', error: false });
+  6  
+  7    async function submit(event) {
+  8      event.preventDefault();
+  9      const form = event.currentTarget;
+ 10      const values = Object.fromEntries(new FormData(form));
+ 11      if ('guests' in values) values.guests = Number(values.guests);
+ 12      setStatus({ loading: true, message: '', error: false });
+ 13      try {
+ 14        const response = await fetch(endpoint, {
+ 15          method: 'POST',
+ 16          headers: { 'Content-Type': 'application/json' },
+ 17          body: JSON.stringify(values),
+ 18        });
+ 19        const result = await response.json();
+ 20        if (!response.ok) throw new Error(result.error || 'Unable to submit. Please try agai
+       n.');
+ 21        form.reset();
+ 22        setStatus({ loading: false, message: result.message, error: false });
+ 23      } catch (error) {
+ 24        setStatus({ loading: false, message: error.message === 'Failed to fetch' ? 'Cannot c
+       onnect to the server. Please try again.' : error.message, error: true });
+ 25      }
+ 26    }
+ 27    return { submit, status };
+ 28  }
+ 29  
+ 30  function Status({ status }) {
+ 31    return status.message &amp;&amp; &lt;p className={`form-status ${status.error ? 'error' : 'success'
+       }`} role={status.error ? 'alert' : 'status'}&gt;{status.message}&lt;/p&gt;;
+ 32  }
+ 33  
+ 34  function today() {
+ 35    const date = new Date();
+ 36    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(d
+       ate.getDate()).padStart(2, '0')}`;
+ 37  }
+ 38  
+ 39  export function Reservation() {
+ 40    const { submit, status } = useSubmission('/api/reservations');
+ 41    return (
+ 42      &lt;section className="section reservation" id="reservation"&gt;
+ 43        &lt;Reveal className="reservation-copy" direction="left"&gt;&lt;p className="eyebrow"&gt;YOUR TA
+       BLE AWAITS&lt;/p&gt;&lt;h2&gt;Good food.&lt;br /&gt;&lt;em&gt;Better company.&lt;/em&gt;&lt;/h2&gt;&lt;p&gt;Make room for a memora
+       ble evening. Send us a reservation request and we'll get in touch to confirm your table.
+       &lt;/p&gt;&lt;div className="hours"&gt;&lt;span&gt;DINNER HOURS&lt;/span&gt;&lt;strong&gt;Every day · 5:00 PM – 11:00 
+       PM&lt;/strong&gt;&lt;/div&gt;&lt;/Reveal&gt;
+ 44        &lt;Reveal as="form" className="form-panel" direction="right" onSubmit={submit}&gt;
+ 45          &lt;p className="eyebrow"&gt;COME DINE WITH US&lt;/p&gt;&lt;h3&gt;Request a table&lt;/h3&gt;
+ 46          &lt;div className="form-grid"&gt;
+ 47            &lt;label&gt;Full name&lt;input name="name" maxLength="100" autoComplete="name" placehold
+       er="Your name" required /&gt;&lt;/label&gt;
+ 48            &lt;label&gt;Email address&lt;input name="email" type="email" maxLength="254" autoComplet
+       e="email" placeholder="you@example.com" required /&gt;&lt;/label&gt;
+ 49            &lt;label&gt;Phone number&lt;input name="phone" type="tel" maxLength="30" minLength="7" a
+       utoComplete="tel" placeholder="+91 98765 43210" required /&gt;&lt;/label&gt;</pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>83 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/src/components/Forms.jsx (2/2)</h2><pre> 50            &lt;label&gt;Guests&lt;input name="guests" type="number" min="1" max="20" defaultValue="2
+       " required /&gt;&lt;/label&gt;
+ 51            &lt;label&gt;Date&lt;input name="date" type="date" min={today()} required /&gt;&lt;/label&gt;
+ 52            &lt;label&gt;Time&lt;input name="time" type="time" required /&gt;&lt;/label&gt;
+ 53          &lt;/div&gt;
+ 54          &lt;button className="button button-primary form-button" disabled={status.loading}&gt;{s
+       tatus.loading ? 'Sending...' : 'Request reservation'} &lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;
+ 55          &lt;Status status={status} /&gt;
+ 56        &lt;/Reveal&gt;
+ 57      &lt;/section&gt;
+ 58    );
+ 59  }
+ 60  
+ 61  export function Contact() {
+ 62    const { submit, status } = useSubmission('/api/messages');
+ 63    return (
+ 64      &lt;section className="section contact-section" id="contact"&gt;
+ 65        &lt;Reveal className="contact-copy" direction="left"&gt;&lt;p className="eyebrow"&gt;WE'D LOVE T
+       O HEAR FROM YOU&lt;/p&gt;&lt;h2&gt;Come on &lt;em&gt;over.&lt;/em&gt;&lt;/h2&gt;&lt;p&gt;Have a question or a special occasi
+       on in mind? Drop us a note.&lt;/p&gt;
+ 66          &lt;div className="contact-detail"&gt;&lt;span&gt;FIND US&lt;/span&gt;&lt;p&gt;123 Borkhera, Foodie kota C
+       ity&lt;/p&gt;&lt;/div&gt;
+ 67          &lt;div className="contact-detail"&gt;&lt;span&gt;GET IN TOUCH&lt;/span&gt;&lt;p&gt;&lt;a href="tel:+78783512
+       81"&gt;+7878351281&lt;/a&gt;&lt;br /&gt;&lt;a href="mailto:alfezpathan695@gmail.com"&gt;alfezpathan695@gmail.
+       com&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;
+ 68        &lt;/Reveal&gt;
+ 69        &lt;Reveal as="form" className="contact-form" direction="right" onSubmit={submit}&gt;
+ 70          &lt;div className="form-grid"&gt;&lt;label&gt;Full name&lt;input name="name" maxLength="100" auto
+       Complete="name" placeholder="Your name" required /&gt;&lt;/label&gt;&lt;label&gt;Email address&lt;input na
+       me="email" type="email" maxLength="254" autoComplete="email" placeholder="you@example.co
+       m" required /&gt;&lt;/label&gt;&lt;/div&gt;
+ 71          &lt;label&gt;Your message&lt;textarea name="message" rows="5" maxLength="2000" placeholder=
+       "Tell us what's on your mind..." required /&gt;&lt;/label&gt;
+ 72          &lt;button className="button button-primary" disabled={status.loading}&gt;{status.loadin
+       g ? 'Sending...' : 'Send message'} &lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;
+ 73          &lt;Status status={status} /&gt;
+ 74        &lt;/Reveal&gt;
+ 75      &lt;/section&gt;
+ 76    );
+ 77  }
+ 78  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>84 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/src/components/Reveal.jsx (1/1)</h2><pre>  1  import { useEffect, useRef } from 'react';
+  2  
+  3  export default function Reveal({ as: Element = 'div', direction = 'up', delay = 0, childre
+       n, ...props }) {
+  4    const ref = useRef(null);
+  5  
+  6    useEffect(() =&gt; {
+  7      const element = ref.current;
+  8      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  9      if (motion.matches || !('IntersectionObserver' in window)) return;
+ 10  
+ 11      const observer = new IntersectionObserver(([entry]) =&gt; {
+ 12        element.classList.toggle('is-visible', entry.isIntersecting);
+ 13      }, { threshold: 0.1 });
+ 14      element.classList.add('reveal-ready');
+ 15      observer.observe(element);
+ 16      return () =&gt; {
+ 17        observer.disconnect();
+ 18        element.classList.remove('reveal-ready', 'is-visible');
+ 19      };
+ 20    }, []);
+ 21  
+ 22    return &lt;Element ref={ref} data-reveal={direction} style={{ '--reveal-delay': `${delay}ms
+       ` }} {...props}&gt;{children}&lt;/Element&gt;;
+ 23  }
+ 24  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>85 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/style.css (1/5)</h2><pre>  1  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=
+       Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap');
+  2  
+  3  :root { font-family: 'DM Sans', sans-serif; color: #efede5; background: #10110f; font-synt
+       hesis: none; }
+  4  * { box-sizing: border-box; }
+  5  html { scroll-behavior: smooth; }
+  6  body { margin: 0; min-width: 320px; overflow-x: clip; }
+  7  body, button, input, textarea { font-family: 'DM Sans', sans-serif; }
+  8  a { color: inherit; text-decoration: none; }
+  9  button, input, textarea { font-size: inherit; }
+ 10  button, a { -webkit-tap-highlight-color: transparent; }
+ 11  button { cursor: pointer; }
+ 12  img { display: block; max-width: 100%; }
+ 13  section { scroll-margin-top: 85px; }
+ 14  h1, h2, h3, p { margin-top: 0; }
+ 15  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+ 16  em { color: #d3a76f; font-weight: 400; }
+ 17  :focus-visible { outline: 2px solid #e0b778; outline-offset: 4px; }
+ 18  
+ 19  .site-header { position: absolute; z-index: 10; top: 0; left: 0; width: 100%; display: fle
+       x; align-items: center; justify-content: space-between; padding: 23px 6%; border-bottom:
+        1px solid #ffffff24; }
+ 20  .logo { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700
+       ; line-height: 1; letter-spacing: -.8px; white-space: nowrap; }
+ 21  .logo span { color: #d7ad79; }
+ 22  .logo small { display: block; font: 600 8px 'DM Sans', sans-serif; letter-spacing: 3px; ma
+       rgin-top: 5px; color: #d7ad79; }
+ 23  .navigation { display: flex; align-items: center; gap: clamp(14px, 2vw, 29px); }
+ 24  .navigation a { font-size: 12px; color: #e0ded7; transition: color .2s; }
+ 25  .navigation a:hover { color: #d7ad79; }
+ 26  .navigation .nav-cta { padding: 13px 18px; border: 1px solid #b78f63; color: #e8c99e; }
+ 27  .nav-cta span { padding-left: 12px; }
+ 28  .menu-toggle { display: none; }
+ 29  .hero { position: relative; min-height: 740px; height: 100vh; display: flex; align-items: 
+       center; padding: 130px 10% 110px; background: linear-gradient(90deg, rgba(10,11,9,.92) 0
+       %, rgba(10,11,9,.67) 43%, rgba(10,11,9,.25) 100%), linear-gradient(0deg, #10110f 0%, tra
+       nsparent 25%), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&amp;w=
+       1800&amp;auto=format&amp;fit=crop') center/cover; }
+ 30  .hero-content { max-width: 760px; }
+ 31  .eyebrow { color: #d3a76f; font-size: 10px; font-weight: 700; letter-spacing: 2.8px; line-
+       height: 1.6; margin-bottom: 22px; }
+ 32  .line { display: inline-block; vertical-align: middle; width: 35px; height: 1px; backgroun
+       d: #d3a76f; margin-right: 12px; }
+ 33  .hero h1 { font-size: clamp(58px, 7.3vw, 108px); line-height: 1.04; letter-spacing: -3px; 
+       margin: 0 0 24px; }
+ 34  .hero-content &gt; p:not(.eyebrow) { max-width: 510px; color: #d0cec6; font-size: 15px; line-
+       height: 1.9; }
+ 35  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 30px; margin-top
+       : 34px; }
+ 36  .button { display: inline-flex; align-items: center; justify-content: center; gap: 36px; b
+       order: 1px solid transparent; padding: 17px 22px; font-size: 12px; font-weight: 700; tra
+       nsition: background .2s, color .2s; }
+ 37  .button-primary { background: #d7ad79; color: #171713; }
+ 38  .button-primary:hover { background: #f0d2a8; }
+ 39  .button:disabled { opacity: .65; cursor: wait; }
+ 40  .button-outline { border-color: #b89670; color: #f1e7d8; }
+ 41  .button-outline:hover { background: #d7ad79; color: #171713; }
+ 42  .text-link { font-size: 12px; font-weight: 600; }
+ 43  .text-link span, .underlined-link span { padding-left: 12px; color: #d7ad79; }</pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>86 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/style.css (2/5)</h2><pre> 44  .hero-bottom { position: absolute; left: 6%; right: 6%; bottom: 32px; display: flex; justi
+       fy-content: space-between; gap: 20px; color: #c5b9a6; font-size: 9px; font-weight: 700; 
+       letter-spacing: 1.8px; }
+ 45  .experience-strip { min-height: 67px; display: flex; align-items: center; justify-content:
+        center; flex-wrap: wrap; gap: clamp(18px, 4vw, 64px); padding: 17px 5%; background: #d4
+       ae7c; color: #25231e; font-size: 9px; font-weight: 700; letter-spacing: 1.6px; }
+ 46  .experience-strip b { font-size: 15px; }
+ 47  .section { padding: 125px 10%; }
+ 48  .section h2, .gallery-section h2, .specials-section h2 { font-size: clamp(40px, 4.4vw, 64p
+       x); line-height: 1.14; letter-spacing: -1.3px; margin-bottom: 23px; }
+ 49  .section-heading { text-align: center; margin-bottom: 48px; }
+ 50  .section-heading &gt; p:not(.eyebrow), .heading-split &gt; p { color: #a7a69e; line-height: 1.8;
+        font-size: 14px; }
+ 51  .about-section { display: grid; grid-template-columns: 1fr 1fr; gap: 11%; align-items: cen
+       ter; background: #171815; }
+ 52  .about-visual { position: relative; max-width: 520px; padding: 0 25px 25px 0; }
+ 53  .about-visual::before { content: ''; position: absolute; inset: 25px 0 0 25px; border: 1px
+        solid #aa8558; }
+ 54  .about-visual img { position: relative; width: 100%; height: 540px; object-fit: cover; }
+ 55  .image-note { position: absolute; right: -25px; bottom: 0; padding: 22px 26px; display: fl
+       ex; align-items: center; gap: 13px; background: #d4ae7c; color: #1b1b16; }
+ 56  .image-note strong { font-family: 'Playfair Display', serif; font-size: 40px; }
+ 57  .image-note span { font-size: 9px; line-height: 1.5; font-weight: 700; letter-spacing: 1px
+       ; }
+ 58  .about-copy p:not(.eyebrow), .reservation-copy &gt; p:not(.eyebrow), .contact-copy &gt; p:not(.e
+       yebrow) { color: #aaa9a1; font-size: 14px; line-height: 1.95; }
+ 59  .underlined-link { display: inline-block; margin-top: 20px; padding-bottom: 11px; border-b
+       ottom: 1px solid #b88d5d; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
+ 60  .heading-split { display: flex; align-items: end; justify-content: space-between; gap: 30p
+       x; text-align: left; }
+ 61  .heading-split h2 { margin-bottom: 0; }
+ 62  .heading-split &gt; p { max-width: 340px; margin-bottom: 5px; }
+ 63  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+ 64  .dish-card { background: #1a1b18; border: 1px solid #ffffff0c; }
+ 65  .dish-image { position: relative; overflow: hidden; }
+ 66  .dish-image img { width: 100%; height: 260px; object-fit: cover; transition: transform .4s
+       ; }
+ 67  .dish-card:hover img { transform: scale(1.05); }
+ 68  .dish-image span { position: absolute; left: 16px; top: 16px; background: #e2c49a; color: 
+       #1b1b16; padding: 8px 10px; font-size: 9px; text-transform: uppercase; font-weight: 700;
+        letter-spacing: 1px; }
+ 69  .dish-content { padding: 25px; }
+ 70  .dish-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1
+       0px; }
+ 71  .dish-title h3 { font-size: 23px; margin-bottom: 10px; }
+ 72  .dish-title strong { color: #d7ad79; font-size: 14px; white-space: nowrap; }
+ 73  .dish-content p { margin: 0; color: #9c9b93; font-size: 13px; line-height: 1.8; }
+ 74  .specials-section { position: relative; min-height: 500px; display: flex; align-items: cen
+       ter; padding: 100px 10%; background: linear-gradient(90deg, #11120ff2 0%, #11120fc9 48%,
+        #11120f3b 100%), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&amp;w=
+       1600&amp;auto=format&amp;fit=crop') center/cover; }
+ 75  .specials-section &gt; div { max-width: 510px; }
+ 76  .specials-section p:not(.eyebrow) { color: #c4c1b6; font-size: 14px; line-height: 1.9; mar
+       gin-bottom: 30px; }
+ 77  .special-label { position: absolute; right: 13%; top: 20%; display: grid; place-items: cen
+       ter; width: 120px; height: 120px; border: 1px solid #dfbe93; border-radius: 50%; text-al
+       ign: center; color: #edcfaa; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; l
+       ine-height: 1.8; transform: rotate(12deg); }
+ 78  .events-section { background: #171815; }
+ 79  .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }</pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>87 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/style.css (3/5)</h2><pre> 80  .events-grid article { padding: 38px; border: 1px solid #ffffff1a; background: #1d1e1a; }
+ 81  .events-grid article &gt; span, .contact-detail &gt; span, .hours span { color: #d3a76f; font-si
+       ze: 9px; font-weight: 700; letter-spacing: 2px; }
+ 82  .events-grid h3 { font-size: 28px; margin: 28px 0 12px; }
+ 83  .events-grid p { max-width: 390px; color: #a6a59d; font-size: 13px; line-height: 1.8; }
+ 84  .events-grid a { display: inline-block; margin-top: 20px; color: #d3a76f; font-size: 10px;
+        font-weight: 700; letter-spacing: 1px; }
+ 85  .chefs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-c
+       ontent: center; gap: 24px; }
+ 86  .chefs-grid article { background: #1a1b18; }
+ 87  .chefs-grid img { width: 100%; height: 310px; object-fit: cover; object-position: center 3
+       0%; }
+ 88  .chefs-grid article div { padding: 20px 24px; }
+ 89  .chefs-grid h3 { margin-bottom: 5px; font-size: 24px; }
+ 90  .chefs-grid p { margin-bottom: 0; color: #d3a76f; font-size: 9px; letter-spacing: 2px; }
+ 91  .reservation { display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; align-items: ce
+       nter; background: #22231e; }
+ 92  .reservation-copy &gt; p:not(.eyebrow) { max-width: 380px; }
+ 93  .hours { display: grid; gap: 9px; margin-top: 40px; }
+ 94  .hours strong { font-size: 14px; font-weight: 500; }
+ 95  .form-panel { padding: 40px; background: #161714; border: 1px solid #ffffff16; }
+ 96  .form-panel h3 { font-size: 31px; margin-bottom: 25px; }
+ 97  .form-panel .eyebrow { margin-bottom: 10px; }
+ 98  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+ 99  label { display: grid; gap: 9px; color: #dedbd2; font-size: 11px; font-weight: 600; }
+100  input, textarea { width: 100%; min-width: 0; border: 1px solid #ffffff24; border-radius: 0
+       ; background: #22231e; color: #f5f0e7; padding: 13px; font-size: 13px; color-scheme: dar
+       k; }
+101  textarea { resize: vertical; }
+102  input::placeholder, textarea::placeholder { color: #83837b; }
+103  .form-button { width: 100%; margin-top: 24px; }
+104  .form-status, .feedback { font-size: 13px; line-height: 1.6; }
+105  .form-status { margin: 16px 0 0; }
+106  .error { color: #ffa9a2; }
+107  .success { color: #b9dba7; }
+108  .gallery-section { padding-top: 120px; }
+109  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+110  .gallery-grid img { width: 100%; height: 260px; object-fit: cover; }
+111  .contact-section { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; background: #1
+       91a16; }
+112  .contact-detail { margin-top: 28px; }
+113  .contact-detail p { color: #dedbd2; font-size: 13px; line-height: 1.9; margin: 8px 0 0; }
+114  .contact-detail a:hover { color: #d3a76f; }
+115  .contact-form { display: grid; align-content: center; gap: 20px; }
+116  .contact-form .button { justify-self: start; }
+117  footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wr
+       ap; gap: 15px; padding: 35px 10%; color: #8c8d83; }
+118  footer .logo { color: #eeeae2; }
+119  footer p, footer small { margin: 0; font-size: 11px; }
+120  
+121  @keyframes hero-rise {
+122    from { opacity: 0; transform: translateY(28px); }
+123    to { opacity: 1; transform: translateY(0); }
+124  }
+125  .hero-content &gt; * { animation: hero-rise 1s both cubic-bezier(.16, 1, .3, 1); }
+126  .hero-content &gt; :nth-child(2) { animation-delay: .14s; }
+127  .hero-content &gt; :nth-child(3) { animation-delay: .28s; }
+128  .hero-content &gt; :nth-child(4) { animation-delay: .42s; }
+129  [data-reveal].reveal-ready { opacity: 0; transform: translateY(45px); transition: opacity 
+       1s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay), transform 1s cubic-bezier(.16, 1, .3</pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>88 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/style.css (4/5)</h2><pre>       , 1) var(--reveal-delay); }
+130  [data-reveal="left"].reveal-ready { transform: translateX(-45px); }
+131  [data-reveal="right"].reveal-ready { transform: translateX(45px); }
+132  [data-reveal="zoom"].reveal-ready { transform: scale(.9); }
+133  [data-reveal].reveal-ready.is-visible { opacity: 1; transform: none; }
+134  .dish-card.reveal-ready.is-visible:hover { transform: translateY(-8px); }
+135  .gallery-grid { overflow: hidden; }
+136  .gallery-grid img { transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+137  .gallery-grid &gt; div { overflow: hidden; }
+138  .gallery-grid &gt; div:hover img { transform: scale(1.07); }
+139  
+140  @media (max-width: 1000px) {
+141    .site-header { padding: 20px 5%; }
+142    .menu-toggle { display: grid; gap: 5px; border: 0; padding: 8px; background: transparent
+       ; z-index: 12; }
+143    .menu-toggle span { display: block; width: 25px; height: 2px; background: #e9ddce; }
+144    .navigation { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 
+       25px 6%; background: #171815; border-bottom: 1px solid #d3a76f55; }
+145    .navigation.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; 
+       }
+146    .navigation a { padding: 12px 0; font-size: 14px; }
+147    .navigation .nav-cta { margin-top: 10px; text-align: center; }
+148    .section { padding: 90px 7%; }
+149    .about-section, .reservation, .contact-section { gap: 7%; }
+150  }
+151  @media (max-width: 700px) {
+152    [data-reveal="left"].reveal-ready { transform: translateX(-20px); }
+153    [data-reveal="right"].reveal-ready { transform: translateX(20px); }
+154    .hero { min-height: 640px; height: 90vh; padding: 120px 7% 90px; background-position: 60
+       % center; }
+155    .hero h1 { letter-spacing: -2px; }
+156    .hero-bottom { font-size: 8px; letter-spacing: 1px; }
+157    .experience-strip { gap: 12px 20px; font-size: 8px; }
+158    .experience-strip b:nth-of-type(2) { display: none; }
+159    .section { padding: 75px 7%; }
+160    .about-section, .reservation, .contact-section { grid-template-columns: 1fr; gap: 45px; 
+       }
+161    .about-visual { max-width: none; margin-right: 15px; }
+162    .about-visual img { height: 390px; }
+163    .heading-split { display: block; }
+164    .heading-split &gt; p { margin-top: 18px; }
+165    .menu-grid { grid-template-columns: 1fr; }
+166    .dish-image img { height: 250px; }
+167    .specials-section { padding: 85px 7%; }
+168    .special-label { width: 80px; height: 80px; right: 7%; top: 25px; font-size: 8px; }
+169    .events-grid { grid-template-columns: 1fr; }
+170    .chefs-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+171    .chefs-grid img { height: 210px; }
+172    .chefs-grid article div { padding: 15px; }
+173    .chefs-grid h3 { font-size: 19px; }
+174    .form-panel { padding: 25px; }
+175    .gallery-section { padding-top: 75px; }
+176    .gallery-grid { grid-template-columns: 1fr 1fr; }
+177    .gallery-grid img { height: 200px; }
+178    footer { padding: 30px 7%; }
+179  }
+180  @media (max-width: 420px) {
+181    .form-grid { grid-template-columns: 1fr; }
+182    .hero h1 { font-size: 52px; }
+183    .hero-bottom span { display: none; }</pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>89 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: frontend/style.css (5/5)</h2><pre>184    .chefs-grid img { height: 170px; }
+185  }
+186  @media (prefers-reduced-motion: reduce) {
+187    html { scroll-behavior: auto; }
+188    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01m
+       s !important; animation-delay: 0ms !important; }
+189    [data-reveal].reveal-ready { opacity: 1; transform: none; }
+190  }
+191  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>90 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/package.json (1/1)</h2><pre>  1  {
+  2    "name": "zestybites-backend",
+  3    "version": "1.0.0",
+  4    "private": true,
+  5    "type": "module",
+  6    "scripts": {
+  7      "dev": "node --watch index.js",
+  8      "start": "node index.js",
+  9      "test": "node --test"
+ 10    },
+ 11    "dependencies": {
+ 12      "express": "^5.3.0"
+ 13    }
+ 14  }
+ 15  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>91 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/index.js (1/1)</h2><pre>  1  import { createApp } from './app.js';
+  2  
+  3  const port = process.env.PORT || 3001;
+  4  createApp().listen(port, () =&gt; {
+  5    console.log(`ZestyBites server running at http://localhost:${port}`);
+  6  });
+  7  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>92 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/app.js (1/1)</h2><pre>  1  import express from 'express';
+  2  import path from 'node:path';
+  3  import { fileURLToPath } from 'node:url';
+  4  import { createSubmissionModel } from './models/submissionModel.js';
+  5  import { createApiRoutes } from './routes/apiRoutes.js';
+  6  
+  7  const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  8  
+  9  export function createApp(dataDir = path.join(root, 'backend', 'data')) {
+ 10    const app = express();
+ 11    app.use(express.json({ limit: '16kb' }));
+ 12    app.use('/api', createApiRoutes(createSubmissionModel(dataDir)));
+ 13    app.use('/api', (req, res) =&gt; res.status(404).json({ error: 'API route not found.' }));
+ 14    app.use(express.static(path.join(root, 'frontend', 'dist')));
+ 15    app.use((error, req, res, next) =&gt; {
+ 16      if (error.type === 'entity.parse.failed') {
+ 17        return res.status(400).json({ error: 'Invalid JSON body.' });
+ 18      }
+ 19      if (error.type === 'entity.too.large') {
+ 20        return res.status(413).json({ error: 'Request body is too large.' });
+ 21      }
+ 22      console.error('Server error:', error);
+ 23      return res.status(500).json({ error: 'Something went wrong. Please try again later.' }
+       );
+ 24    });
+ 25    return app;
+ 26  }
+ 27  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>93 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/routes/apiRoutes.js (1/1)</h2><pre>  1  import { Router } from 'express';
+  2  import { menu } from '../data/menu.js';
+  3  import { createSubmissionController } from '../controllers/submissionController.js';
+  4  
+  5  export function createApiRoutes(model) {
+  6    const router = Router();
+  7    const controller = createSubmissionController(model);
+  8    router.get('/menu', (req, res) =&gt; res.json(menu));
+  9    router.post('/reservations', controller.reservation);
+ 10    router.post('/messages', controller.message);
+ 11    return router;
+ 12  }
+ 13  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>94 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/controllers/submissionController.js (1/2)</h2><pre>  1  function text(value, maxLength) {
+  2    return typeof value === 'string' &amp;&amp; value.trim().length &gt; 0 &amp;&amp; value.trim().length &lt;= ma
+       xLength
+  3      ? value.trim()
+  4      : null;
+  5  }
+  6  
+  7  function validEmail(value) {
+  8    return value &amp;&amp; /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  9  }
+ 10  
+ 11  function localToday() {
+ 12    const now = new Date();
+ 13    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now
+       .getDate()).padStart(2, '0')}`;
+ 14  }
+ 15  
+ 16  function validDate(value) {
+ 17    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+ 18    const date = new Date(`${value}T00:00:00Z`);
+ 19    return !Number.isNaN(date.getTime()) &amp;&amp; date.toISOString().slice(0, 10) === value &amp;&amp; val
+       ue &gt;= localToday();
+ 20  }
+ 21  
+ 22  export function createSubmissionController(model) {
+ 23    return {
+ 24      async reservation(req, res, next) {
+ 25        const { name, email, phone, date, time, guests } = req.body ?? {};
+ 26        const cleanName = text(name, 100);
+ 27        const cleanEmail = text(email, 254);
+ 28        const cleanPhone = text(phone, 30);
+ 29        if (!cleanName || !validEmail(cleanEmail) || !cleanPhone || !/^[+\d\s()-]{7,30}$/.te
+       st(cleanPhone)
+ 30            || !validDate(date) || typeof time !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.
+       test(time)
+ 31            || !Number.isInteger(guests) || guests &lt; 1 || guests &gt; 20) {
+ 32          return res.status(400).json({ error: 'Please enter valid reservation details. Date
+       s must not be in the past and guests must be between 1 and 20.' });
+ 33        }
+ 34        try {
+ 35          await model.save('reservations', { name: cleanName, email: cleanEmail, phone: clea
+       nPhone, date, time, guests });
+ 36          return res.status(201).json({ message: 'Your reservation request has been received
+       . We will contact you to confirm.' });
+ 37        } catch (error) {
+ 38          return next(error);
+ 39        }
+ 40      },
+ 41      async message(req, res, next) {
+ 42        const { name, email, message } = req.body ?? {};
+ 43        const cleanName = text(name, 100);
+ 44        const cleanEmail = text(email, 254);
+ 45        const cleanMessage = text(message, 2000);
+ 46        if (!cleanName || !validEmail(cleanEmail) || !cleanMessage) {
+ 47          return res.status(400).json({ error: 'Please enter your name, a valid email and a 
+       message (up to 2000 characters).' });
+ 48        }
+ 49        try {
+ 50          await model.save('messages', { name: cleanName, email: cleanEmail, message: cleanM
+       essage });</pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>95 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/controllers/submissionController.js (2/2)</h2><pre> 51          return res.status(201).json({ message: 'Thanks for getting in touch. Your message 
+       has been received.' });
+ 52        } catch (error) {
+ 53          return next(error);
+ 54        }
+ 55      },
+ 56    };
+ 57  }
+ 58  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>96 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/models/submissionModel.js (1/1)</h2><pre>  1  import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+  2  import { randomUUID } from 'node:crypto';
+  3  import path from 'node:path';
+  4  
+  5  export function createSubmissionModel(dataDir) {
+  6    const pendingWrites = new Map();
+  7  
+  8    function save(collection, values) {
+  9      const previous = pendingWrites.get(collection) ?? Promise.resolve();
+ 10      const write = async () =&gt; {
+ 11        await mkdir(dataDir, { recursive: true });
+ 12        const file = path.join(dataDir, `${collection}.json`);
+ 13        let records;
+ 14        try {
+ 15          records = JSON.parse(await readFile(file, 'utf8'));
+ 16        } catch (error) {
+ 17          if (error.code !== 'ENOENT') throw error;
+ 18          records = [];
+ 19        }
+ 20        if (!Array.isArray(records)) throw new Error(`Invalid data in ${collection}.json`);
+ 21        const record = { id: randomUUID(), ...values, createdAt: new Date().toISOString() };
+ 22        records.push(record);
+ 23        const temporaryFile = `${file}.${randomUUID()}.tmp`;
+ 24        await writeFile(temporaryFile, `${JSON.stringify(records, null, 2)}\n`, 'utf8');
+ 25        await rename(temporaryFile, file);
+ 26        return record;
+ 27      };
+ 28      const next = previous.then(write, write);
+ 29      pendingWrites.set(collection, next);
+ 30      return next;
+ 31    }
+ 32  
+ 33    return { save };
+ 34  }
+ 35  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>97 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/data/menu.js (1/1)</h2><pre>  1  export const menu = [
+  2    {
+  3      id: 'truffle-pasta',
+  4      name: 'Truffle Pasta',
+  5      description: 'Handmade pasta tossed in a rich, creamy white truffle sauce.',
+  6      price: 18,
+  7      category: 'Signature',
+  8      image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&amp;w=800&amp;auto=f
+       ormat&amp;fit=crop',
+  9    },
+ 10    {
+ 11      id: 'smoked-salmon',
+ 12      name: 'Smoked Salmon',
+ 13      description: 'Wood-fired Atlantic salmon served with lemon butter.',
+ 14      price: 24,
+ 15      category: 'Chef favourite',
+ 16      image: 'https://images.unsplash.com/photo-1485921325833-c519f76c4927?q=80&amp;w=800&amp;auto=f
+       ormat&amp;fit=crop',
+ 17    },
+ 18    {
+ 19      id: 'lava-cake',
+ 20      name: 'Lava Cake',
+ 21      description: 'Rich chocolate cake with an irresistible molten centre.',
+ 22      price: 9,
+ 23      category: 'Dessert',
+ 24      image: 'https://images.unsplash.com/photo-1586985289906-406988974504?q=80&amp;w=800&amp;auto=f
+       ormat&amp;fit=crop',
+ 25    },
+ 26  ];
+ 27  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>98 / 99</span></div></section><section class="sheet source"><div class="header"><span>ZESTYBITES PROJECT REPORT</span><span>RESTAURANT WEB APPLICATION</span></div><div class="content"><h2>Source: backend/tests/api.test.js (1/1)</h2><pre>  1  import { test } from 'node:test';
+  2  import assert from 'node:assert/strict';
+  3  import { mkdtemp, readFile, rm } from 'node:fs/promises';
+  4  import os from 'node:os';
+  5  import path from 'node:path';
+  6  import { createApp } from '../app.js';
+  7  
+  8  test('menu and submission APIs validate and persist requests', async (t) =&gt; {
+  9    const dataDir = await mkdtemp(path.join(os.tmpdir(), 'zestybites-test-'));
+ 10    const server = createApp(dataDir).listen(0);
+ 11    await new Promise(resolve =&gt; server.once('listening', resolve));
+ 12    t.after(async () =&gt; {
+ 13      await new Promise((resolve, reject) =&gt; server.close(error =&gt; error ? reject(error) : r
+       esolve()));
+ 14      await rm(dataDir, { recursive: true, force: true });
+ 15    });
+ 16    const base = `http://127.0.0.1:${server.address().port}/api`;
+ 17    const post = (route, body) =&gt; fetch(`${base}/${route}`, {
+ 18      method: 'POST',
+ 19      headers: { 'Content-Type': 'application/json' },
+ 20      body: JSON.stringify(body),
+ 21    });
+ 22  
+ 23    const menuResponse = await fetch(`${base}/menu`);
+ 24    assert.equal(menuResponse.status, 200);
+ 25    assert.ok((await menuResponse.json()).length &gt; 0);
+ 26  
+ 27    const reservation = { name: 'Test Guest', email: 'guest@example.com', phone: '+91 98765 
+       43210', date: '2099-12-31', time: '19:30', guests: 2 };
+ 28    const responses = await Promise.all(Array.from({ length: 10 }, (_, index) =&gt;
+ 29      post('reservations', { ...reservation, name: `Guest ${index}` }),
+ 30    ));
+ 31    assert.ok(responses.every(response =&gt; response.status === 201));
+ 32    const savedReservations = JSON.parse(await readFile(path.join(dataDir, 'reservations.jso
+       n'), 'utf8'));
+ 33    assert.equal(savedReservations.length, 10);
+ 34    assert.equal(new Set(savedReservations.map(item =&gt; item.id)).size, 10);
+ 35  
+ 36    assert.equal((await post('reservations', { ...reservation, date: '2020-01-01' })).status
+       , 400);
+ 37    assert.equal((await post('reservations', { ...reservation, date: '2099-02-30' })).status
+       , 400);
+ 38    assert.equal((await post('reservations', { ...reservation, guests: 0 })).status, 400);
+ 39    assert.equal((await post('messages', { name: 'Test', email: 'invalid', message: 'Hello' 
+       })).status, 400);
+ 40    const messageResponse = await post('messages', { name: ' Test ', email: 'guest@example.c
+       om', message: ' Hello ' });
+ 41    assert.equal(messageResponse.status, 201);
+ 42    const savedMessages = JSON.parse(await readFile(path.join(dataDir, 'messages.json'), 'ut
+       f8'));
+ 43    assert.equal(savedMessages.length, 1);
+ 44    assert.equal(savedMessages[0].message, 'Hello');
+ 45  
+ 46    const invalidJson = await fetch(`${base}/messages`, { method: 'POST', headers: { 'Conten
+       t-Type': 'application/json' }, body: '{' });
+ 47    assert.equal(invalidJson.status, 400);
+ 48    assert.equal((await fetch(`${base}/unknown`)).status, 404);
+ 49  });
+ 50  </pre></div><div class="footer"><span>React · Node.js · Express · JSON</span><span>99 / 99</span></div></section></body></html>
