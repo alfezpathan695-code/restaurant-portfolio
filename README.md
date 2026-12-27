@@ -31,3 +31,9 @@ After building, open `http://localhost:3001` to view the production frontend ser
 Reservation requests and contact messages are saved in `backend/data/` as JSON and are not committed to Git. A reservation is a request, not an automatic confirmation. This educational project does not send emails or provide an admin panel, authentication, payment or a production database.
 
 The full project report is in [PROJECT_REPORT.pdf](PROJECT_REPORT.pdf), with an editable [HTML version](PROJECT_REPORT.html).
+
+## GitHub Pages preview
+
+In the repository's **Settings → Pages**, set the source to **GitHub Actions**. The Pages workflow builds and publishes the frontend after a push to `main`. It uses the `/restaurant-portfolio/` base path for this repository.
+
+GitHub Pages cannot run the Express backend. The preview displays a build-time copy of the menu and clearly disables the reservation and contact forms. Local and Express-hosted builds still use the API and support both forms. To accept submissions online, deploy the full application to a Node.js host with suitable persistent storage.

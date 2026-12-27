@@ -10,7 +10,10 @@ export default function Menu() {
     const controller = new AbortController();
     async function loadMenu() {
       try {
-        const response = await fetch('/api/menu', { signal: controller.signal });
+        const url = import.meta.env.VITE_STATIC_PREVIEW === 'true'
+          ? `${import.meta.env.BASE_URL}menu.json`
+          : '/api/menu';
+        const response = await fetch(url, { signal: controller.signal });
         if (!response.ok) throw new Error('Could not load the menu.');
         const data = await response.json();
         if (!Array.isArray(data)) throw new Error('Invalid menu response.');
